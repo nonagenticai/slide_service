@@ -19,7 +19,7 @@ services:
       - slide-data:/app/data
 
   db:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
@@ -44,7 +44,7 @@ services:
   # tmpfs, no named volume: test data is worthless by definition, and a persisted
   # volume is how a stale schema survives across model changes.
   slide_service_test_postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     container_name: slide_service_test_postgres
     environment:
       # Throwaway local-test credentials, not a secret. Must match the local
